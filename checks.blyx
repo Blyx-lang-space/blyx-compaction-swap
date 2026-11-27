@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::compaction_swap::compaction_swap;
+
+fn main() {
+    let mut state = compaction_swap_start();
+    state = compaction_swap_step(state, "plan", 9.0);
+    println!(compaction_swap_command(state));
+    state = compaction_swap_step(state, "finish", 9.0);
+    println!(compaction_swap_command(state));
+    state = compaction_swap_step(state, "readers", 2.0);
+    println!(compaction_swap_command(state));
+    state = compaction_swap_step(state, "readers", 0.0);
+    println!(compaction_swap_command(state));
+    println!(len(compaction_swap_step([], "bad", 0.0)));
+    println!(compaction_swap_command(compaction_swap_step(compaction_swap_start(), "unrecognized", 0.0)));
+    println!(len(compaction_swap_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "plan");
+    events = args_push(events, "finish");
+    events = args_push(events, "readers");
+    events = args_push(events, "readers");
+    println!(compaction_swap_command(compaction_swap_replay(events, [9, 9, 2, 0])));
+    let branch_0 = compaction_swap_step([0, 0, 0], "plan", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && compaction_swap_command(branch_0) == "write_segment");
+    let branch_1 = compaction_swap_step([1, 0, 0], "finish", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && compaction_swap_command(branch_1) == "swap_segment");
+    let branch_2 = compaction_swap_step([1, 0, 0], "finish", 1.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && compaction_swap_command(branch_2) == "discard_new");
+    let branch_3 = compaction_swap_step([2, 0, 0], "readers", 1.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && compaction_swap_command(branch_3) == "wait_readers");
+    let branch_4 = compaction_swap_step([2, 0, 0], "readers", 0.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && compaction_swap_command(branch_4) == "unlink_old");
+}

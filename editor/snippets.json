@@ -1,0 +1,27 @@
+{
+  "compaction_swap_start": {
+    "prefix": "compaction_swap_start",
+    "body": "compaction_swap_start()",
+    "description": "Compaction Swap \u00b7 Retain old table segments until the replacement file has the expected record count and readers drain."
+  },
+  "compaction_swap_step": {
+    "prefix": "compaction_swap_step",
+    "body": "compaction_swap_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Compaction Swap \u00b7 Retain old table segments until the replacement file has the expected record count and readers drain."
+  },
+  "compaction_swap_command": {
+    "prefix": "compaction_swap_command",
+    "body": "compaction_swap_command(${1:snapshot})",
+    "description": "Compaction Swap \u00b7 Retain old table segments until the replacement file has the expected record count and readers drain."
+  },
+  "compaction_swap_replay": {
+    "prefix": "compaction_swap_replay",
+    "body": "compaction_swap_replay(${1:events}, ${2:values})",
+    "description": "Compaction Swap \u00b7 Retain old table segments until the replacement file has the expected record count and readers drain."
+  },
+  "Import compaction_swap": {
+    "prefix": "use_compaction_swap",
+    "body": "use vendor::compaction_swap::compaction_swap;",
+    "description": "Import the installed Compaction Swap module"
+  }
+}

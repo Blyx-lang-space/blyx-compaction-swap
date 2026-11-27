@@ -1,0 +1,13 @@
+write_segment
+swap_segment
+wait_readers
+unlink_old
+0
+reject
+0
+unlink_old
+true
+true
+true
+true
+true

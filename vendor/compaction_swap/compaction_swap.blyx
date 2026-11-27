@@ -1,0 +1,63 @@
+// Retain old table segments until the replacement file has the expected record count and readers drain.
+use std::cli;
+
+pub fn compaction_swap_start() -> vector { [0, 0, 0] }
+
+pub fn compaction_swap_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 5.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "plan" && value>0.0 {
+            return [1, value, 1]; // write_segment
+        }
+    }
+    // writing
+    if phase == 1.0 {
+        if event == "finish" && value==saved {
+            return [2, saved, 2]; // swap_segment
+        }
+        if event == "finish" && value!=saved {
+            return [3, saved, 3]; // discard_new
+        }
+    }
+    // draining
+    if phase == 2.0 {
+        if event == "readers" && value>0.0 {
+            return [2, value, 4]; // wait_readers
+        }
+        if event == "readers" && value==0.0 {
+            return [4, 0.0, 5]; // unlink_old
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn compaction_swap_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "write_segment"; }
+    if action == 2.0 { return "swap_segment"; }
+    if action == 3.0 { return "discard_new"; }
+    if action == 4.0 { return "wait_readers"; }
+    if action == 5.0 { return "unlink_old"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn compaction_swap_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = compaction_swap_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = compaction_swap_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}
