@@ -2,7 +2,7 @@
   "name": "blyx-compaction-swap",
   "displayName": "Compaction Swap for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Retain old table segments until the replacement file has the expected record count and readers drain.",
   "license": "MIT",
   "engines": {

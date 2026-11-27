@@ -1,10 +1,12 @@
 # Compaction Swap
 
-![Package logo](https://github.com/Rahulchaube1/blyx-compaction-swap/raw/v0.1.1/editor/icon.png)
+![Roseate spoonbill](https://github.com/Rahulchaube1/blyx-compaction-swap/raw/v0.1.2/editor/icon.png)
 
 Retain old table segments until the replacement file has the expected record count and readers drain.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Roseate spoonbill.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo compaction_swap@0.1.1
+nest demo compaction_swap@0.1.2
 blyxc native-run compaction_swap-demo/main.blyx
 ```
 
-Install with `nest add compaction_swap@0.1.1` and import `vendor::compaction_swap::compaction_swap`.
+Install with `nest add compaction_swap@0.1.2` and import `vendor::compaction_swap::compaction_swap`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
