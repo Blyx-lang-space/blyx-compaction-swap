@@ -8,6 +8,9 @@ Data systems and queues · framework · 0.1.2
 
 Framework bird: Roseate spoonbill.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-compaction-swap](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-compaction-swap.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-compaction-swap)
+
 ## Drive the workflow
 
 Start with `compaction_swap_start()`. For each event call `compaction_swap_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `compaction_swap_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
