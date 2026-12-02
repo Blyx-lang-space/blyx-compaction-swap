@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use compaction_swap;
+
+pub fn compaction_swap_verify_install() -> i64 {
+    let mut state = compaction_swap_start();
+    state = compaction_swap_step(state, "plan", 9.0);
+    if (compaction_swap_command(state)) != "write_segment" { return 1; }
+    state = compaction_swap_step(state, "finish", 9.0);
+    if (compaction_swap_command(state)) != "swap_segment" { return 2; }
+    state = compaction_swap_step(state, "readers", 2.0);
+    if (compaction_swap_command(state)) != "wait_readers" { return 3; }
+    state = compaction_swap_step(state, "readers", 0.0);
+    if (compaction_swap_command(state)) != "unlink_old" { return 4; }
+    if (len(compaction_swap_step([], "bad", 0.0))) != 0 { return 5; }
+    if (compaction_swap_command(compaction_swap_step(compaction_swap_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(compaction_swap_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "plan");
+    events = args_push(events, "finish");
+    events = args_push(events, "readers");
+    events = args_push(events, "readers");
+    if (compaction_swap_command(compaction_swap_replay(events, [9, 9, 2, 0]))) != "unlink_old" { return 8; }
+    let branch_0 = compaction_swap_step([0, 0, 0], "plan", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && compaction_swap_command(branch_0) == "write_segment") != true { return 9; }
+    let branch_1 = compaction_swap_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && compaction_swap_command(branch_1) == "swap_segment") != true { return 10; }
+    let branch_2 = compaction_swap_step([1, 0, 0], "finish", 1.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && compaction_swap_command(branch_2) == "discard_new") != true { return 11; }
+    let branch_3 = compaction_swap_step([2, 0, 0], "readers", 1.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && compaction_swap_command(branch_3) == "wait_readers") != true { return 12; }
+    let branch_4 = compaction_swap_step([2, 0, 0], "readers", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && compaction_swap_command(branch_4) == "unlink_old") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn compaction_swap_check_name(code: i64) -> str {
+    if code == 1 { return "plan 9.0: write_segment"; }
+    if code == 2 { return "finish 9.0: swap_segment"; }
+    if code == 3 { return "readers 2.0: wait_readers"; }
+    if code == 4 { return "readers 0.0: unlink_old"; }
+    if code == 5 { return "len(compaction_swap_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "compaction_swap_command(compaction_swap_step(compaction_swap_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(compaction_swap_replay(args_new(), [1]))"; }
+    if code == 8 { return "compaction_swap_command(compaction_swap_replay(events, [9, 9, 2, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && compaction_swap_command(branch_0) == \"write_segment\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && compaction_swap_command(branch_1) == \"swap_segment\""; }
+    if code == 11 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && compaction_swap_command(branch_2) == \"discard_new\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && compaction_swap_command(branch_3) == \"wait_readers\""; }
+    if code == 13 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && compaction_swap_command(branch_4) == \"unlink_old\""; }
+    ""
+}

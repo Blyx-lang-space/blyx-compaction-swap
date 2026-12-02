@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = compaction_swap_verify_install();
+    if failed != 0 {
+        stderr_line("compaction_swap: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(compaction_swap_check_name(failed));
+        process_exit(1);
+    }
+    println!("compaction_swap: installation checks passed");
+}

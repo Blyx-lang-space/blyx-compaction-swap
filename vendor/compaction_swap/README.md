@@ -2,7 +2,7 @@
 
 Retain old table segments until the replacement file has the expected record count and readers drain.
 
-Data systems and queues · framework · 0.1.2
+Data systems and queues · framework · 0.1.3
 
 Framework bird: Roseate spoonbill.
 
@@ -40,3 +40,20 @@ blyxc native-run compaction_swap-demo/main.blyx
 Install with `nest add compaction_swap@0.1.2` and import `vendor::compaction_swap::compaction_swap`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/compaction_swap/verify_install.blyx
+```
+
+On success it prints `compaction_swap: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 13 checks from your own Blyx test program, import `vendor::compaction_swap::verification` and call `compaction_swap_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `compaction_swap_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->
