@@ -1,0 +1,4 @@
+Accepted events before retry
+1
+write_segment
+unlink_old
