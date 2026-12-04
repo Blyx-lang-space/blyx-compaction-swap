@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use compaction_swap;
+
+fn main() {
+    let initial = compaction_swap_cursor();
+    let first = compaction_swap_replay_window(initial, 0, args_push(args_new(), "plan"), [9.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "plan"), "finish"), "readers"), "readers");
+    let values = [9.0, 9.0, 2.0, 0.0];
+    let finished = compaction_swap_replay_window(first, 0, remaining, values);
+    let repeated = compaction_swap_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(compaction_swap_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
